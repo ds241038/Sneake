@@ -2,11 +2,6 @@
 A [gymnasium](https://github.com/Farama-Foundation/Gymnasium)-based RL environment for learning the snake game.
 
 
-
-https://github.com/helpingstar/gym-snakegame/assets/54899900/4eca0135-ec4b-4a07-9815-51c1d3df1823
-
-
-
 You can make a game with a grid size larger than 5x5.
 
 | Action Space | Observation Space |
@@ -77,3 +72,4 @@ Action Space : `Discrete(4)`
 ## Invalid Action
 
 When the Agent takes an Invalid Action, the Agent continues in the direction it was previously going.
+
