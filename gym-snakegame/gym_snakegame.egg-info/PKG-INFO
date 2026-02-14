@@ -1,0 +1,130 @@
+Metadata-Version: 2.4
+Name: gym-snakegame
+Version: 0.0.1
+Summary: A gymnasium-based RL environment for learning the snake game.
+Author-email: Wooseong Park <iamhelpingstar@gmail.com>
+License: MIT License
+        
+        Copyright (c) 2022 helpingstar
+        
+        Permission is hereby granted, free of charge, to any person obtaining a copy
+        of this software and associated documentation files (the "Software"), to deal
+        in the Software without restriction, including without limitation the rights
+        to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+        copies of the Software, and to permit persons to whom the Software is
+        furnished to do so, subject to the following conditions:
+        
+        The above copyright notice and this permission notice shall be included in all
+        copies or substantial portions of the Software.
+        
+        THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+        IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+        FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+        AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+        LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+        OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+        SOFTWARE.
+        
+Project-URL: Homepage, https://github.com/helpingstar/gym-snakegame
+Project-URL: Issues, https://github.com/helpingstar/gym-snakegame/issues
+Keywords: RL-environment,snakegame,game-ai,machine-learning,reinforcement learning
+Classifier: Development Status :: 3 - Alpha
+Classifier: Intended Audience :: Developers
+Classifier: Intended Audience :: Science/Research
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Classifier: Topic :: Scientific/Engineering :: Artificial Intelligence
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: numpy>=1.21.0
+Requires-Dist: gymnasium>=0.28.0
+Requires-Dist: moviepy>=1.0.0
+Requires-Dist: pygame>=2.3.0
+Provides-Extra: dev
+Requires-Dist: ruff>=0.1.6; extra == "dev"
+Dynamic: license-file
+
+# gym-snakegame
+A [gymnasium](https://github.com/Farama-Foundation/Gymnasium)-based RL environment for learning the snake game.
+
+
+
+https://github.com/helpingstar/gym-snakegame/assets/54899900/4eca0135-ec4b-4a07-9815-51c1d3df1823
+
+
+
+You can make a game with a grid size larger than 5x5.
+
+| Action Space | Observation Space |
+|--------------|-------------------|
+|  Discrete(4) | (`board_size`, `board_size`)  |
+
+# Installation
+```bash
+git clone https://github.com/helpingstar/gym-snakegame.git
+cd gym-snakegame
+pip install -e .
+```
+
+# Usage
+```python
+import gym_snakegame
+import gymnasium as gym
+
+env = gym.make(
+    "gym_snakegame/SnakeGame-v0", board_size=10, n_channel=1, n_target=1, render_mode='human'
+)
+
+obs, info = env.reset()
+for i in range(10000):
+    action = env.action_space.sample()
+    obs, reward, terminated, truncated, info = env.step(action)
+    if terminated or truncated:
+        obs, info = env.reset()
+env.close()
+```
+## parameter
+* `board_size` : The size of a square board. The board has the shape `(board_size, board_size)`.
+* `n_target` : The number of targets placed on a board.
+* `n_channel` : The number of channels of the observation. The observation has the shape `(n_channel, board_size, board_size)`.
+
+# Observation
+
+Observation Space : `Box(0.0, board_size ** 2 + 1, (n_channel, board_size, board_size), uint32)`
+
+## Channel
+* 1 : Like the rendering format, all information is expressed in one channel.
+* 2 : The snake and item channels are divided.
+  * 0 : snake
+  * 1 : item
+* 4 : Channels are divided in the following order.
+  * 0 : snake's head
+  * 1 : snake's body
+  * 2 : snake's tail
+  * 3 : item
+
+## How to represent each element.
+* `0` : empty
+* `1 ~ board_size ** 2` : snake body
+  * `1` : head
+  * largest number : tail
+* `board_size ** 2 + 1` : target
+
+# Action
+
+Action Space : `Discrete(4)`
+
+* `0` : down
+* `1` : right
+* `2` : up
+* `3` : left
+
+
+## Invalid Action
+
+When the Agent takes an Invalid Action, the Agent continues in the direction it was previously going.

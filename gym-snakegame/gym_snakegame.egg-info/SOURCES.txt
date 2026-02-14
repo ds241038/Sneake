@@ -1,0 +1,15 @@
+LICENSE
+README.md
+pyproject.toml
+setup.py
+gym_snakegame/__init__.py
+gym_snakegame.egg-info/PKG-INFO
+gym_snakegame.egg-info/SOURCES.txt
+gym_snakegame.egg-info/dependency_links.txt
+gym_snakegame.egg-info/requires.txt
+gym_snakegame.egg-info/top_level.txt
+gym_snakegame/envs/__init__.py
+gym_snakegame/envs/snake_game.py
+gym_snakegame/wrappers/__init__.py
+gym_snakegame/wrappers/reward_converter.py
+gym_snakegame/wrappers/snake_action_mask.py

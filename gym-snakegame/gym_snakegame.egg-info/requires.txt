@@ -1,0 +1,7 @@
+numpy>=1.21.0
+gymnasium>=0.28.0
+moviepy>=1.0.0
+pygame>=2.3.0
+
+[dev]
+ruff>=0.1.6
